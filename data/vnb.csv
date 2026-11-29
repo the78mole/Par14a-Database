@@ -113,7 +113,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 186,Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen eG,,https://www.ewg-vagen.de,83620,Vagen,Niederspannung,,,vnbdigital
 187,Stadtwerke Flensburg GmbH,,https://www.stadtwerke-flensburg.de/netze/,24939,Flensburg,"Hochspannung,Mittelspannung,Niederspannung",https://www.stadtwerke-flensburg.de/netze/stromveroeffentlichungspflichten,2026-10-26,vnbdigital
 188,Stadtwerke Forchheim GmbH,,https://www.stadtwerke-forchheim.de/,91301,Forchheim,"Mittelspannung,Niederspannung",https://www.stadtwerke-forchheim.de/service-kontakt/download-center,2026-10-26,vnbdigital
-189,Elektrizitätswerk Leitlein GmbH & Co. KG,,https://www.ew-leitlein.de,74670,Forchtenberg,Niederspannung,https://www.ew-leitlein.de/w_netz.htm,2026-10-26,vnbdigital
+189,Elektrizitätswerk Leitlein GmbH & Co. KG,,https://www.ew-leitlein.de,74670,Forchtenberg,Niederspannung,https://www.ew-leitlein.de/w_netz.htm,2026-11-29,vnbdigital
 190,EGF EnergieGesellschaft Frankenberg mbH,,https://www.egf-frankenberg.de/,35066,Frankenberg,"Mittelspannung,Niederspannung",https://www.egf-frankenberg.de/de/Kopfnavigation/Netze/Stromnetz/Netzzugang-Entgelte.html,2026-10-26,vnbdigital
 191,Stadtwerke Frankenthal GmbH,,https://www.stw-frankenthal.de,67227,Frankenthal,"Mittelspannung,Niederspannung",https://www.stw-frankenthal.de/netze/stromnetz/netzentgelte.html,2026-10-26,vnbdigital
 201,Stadtwerke Freudenstadt GmbH & Co. KG,,https://www.stadtwerke-freudenstadt.de,72250,Freudenstadt,"Mittelspannung,Niederspannung",https://www.stadtwerke-freudenstadt.de/netz,2026-10-28,vnbdigital
@@ -361,7 +361,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 644,Stadtwerke Uelzen GmbH,,https://www.stadtwerke-uelzen.de/,29525,Uelzen,"Mittelspannung,Niederspannung",https://stadtwerke-uelzen.netzveroeffentlichung.com/fileadmin/Stadtwerke_Uelzen/Stromnetz/Netzzugang_und_Entgelte/Entgelte/,2026-10-26,vnbdigital
 645,Stadtwerke Ulm/Neu-Ulm Netze GmbH,,https://www.ulm-netze.de/,89073,Ulm,"Hochspannung,Mittelspannung,Niederspannung",https://www.ulm-netze.de/,2026-10-26,vnbdigital
 646,Stadtwerke Unna GmbH,,https://www.sw-unna.de,59423,Unna,"Mittelspannung,Niederspannung",https://www.swu-netz.de,2026-10-28,vnbdigital
-648,Elektrizitätswerk Unterwössen Döllerer & Greimel,,https://ew-unterwoessen.de/,83246,Unterwössen,"Niederspannung,Mittelspannung",https://ew-unterwoessen.de/netz/veroeffentlichungen,2026-10-26,vnbdigital
+648,Elektrizitätswerk Unterwössen Döllerer & Greimel,,https://ew-unterwoessen.de/,83246,Unterwössen,"Niederspannung,Mittelspannung",https://ew-unterwoessen.de/netz/veroeffentlichungen,2026-11-29,vnbdigital
 649,Stadtwerke Uslar GmbH,,https://stadtwerke-uslar.de,37170,Uslar,"Mittelspannung,Niederspannung",https://stadtwerke-uslar.de/transport-und-netz-strom/,2026-11-12,vnbdigital
 651,Stadtwerke Velbert GmbH,,https://www.stadtwerke-velbert.de/,42549,Velbert,"Mittelspannung,Niederspannung",https://www.stadtwerke-velbert.de/netze/infrastruktur/nutzungsentgelte,2026-10-26,vnbdigital
 652,Stadtwerke Verden GmbH,,https://www.stadtwerke-verden.de,27283,Verden,"Mittelspannung,Niederspannung",https://www.stadtwerke-verden.de/netze/stromnetz/netzzugang/netzentgelte-strom.html,2026-10-26,vnbdigital
@@ -417,7 +417,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 737,Stadtwerke Feuchtwangen,,https://www.stadtwerke-feuchtwangen.de,91555,Feuchtwangen,"Mittelspannung,Niederspannung",https://www.stadtwerke-feuchtwangen.de/1791.html,2026-10-26,vnbdigital
 738,Stadtwerke Haldensleben GmbH,,https://www.swhdl.de,39340,Haldensleben,"Mittelspannung,Niederspannung",https://www.swhdl.de/netz/strom/netznutzung/,2026-10-26,vnbdigital
 739,ENWG Energienetze Weimar GmbH & Co. KG,,https://www.enwg-weimar.de,99427,Weimar,"Mittelspannung,Niederspannung",https://enwg-weimar.de/marktpartner/netzkunden-lieferanten-strom/netzentgelte-1/,2026-10-26,vnbdigital
-740,Elektrizitäts-Genossenschaft Tacherting-Feichen e.G.,,https://www.egtf.de,83342,Tacherting,"Mittelspannung,Niederspannung",https://www.egtf.de/downloads/strom-netz.html,2026-10-26,vnbdigital
+740,Elektrizitäts-Genossenschaft Tacherting-Feichen e.G.,,https://www.egtf.de,83342,Tacherting,"Mittelspannung,Niederspannung",https://www.egtf.de/downloads/strom-netz.html,2026-11-29,vnbdigital
 741,Netzwerke Merzig GmbH,,https://www.netzwerke-merzig.de/,66663,Merzig,"Mittelspannung,Niederspannung",https://www.netzwerke-merzig.de/stromnetz/netzentgelte.html,2026-10-26,vnbdigital
 742,"Stadtwerke - Altmärkische Gas-, Wasser- und Elektrizitätswerke GmbH Stendal",,https://www.stadtwerke-stendal.de/,39576, Hansestadt Stendal,"Mittelspannung,Niederspannung",,,vnbdigital
 743,Stadtwerke Geesthacht GmbH,,https://www.stadtwerke-geesthacht.de/startseite,21502,Geesthacht,"Mittelspannung,Niederspannung",https://www.stadtwerke-geesthacht.de/paragraph-14a,2026-10-26,vnbdigital
@@ -463,7 +463,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 793,Stadtwerke Schwedt GmbH,,https://stadtwerke-schwedt.de/,16303,Schwedt/Oder,"Mittelspannung,Niederspannung",https://netze.stadtwerke-schwedt.de,2026-10-28,vnbdigital
 794,Dortmunder Netz GmbH,,https://www.do-netz.de,44135,Dortmund,"Mittelspannung,Niederspannung",https://do-netz.de/netze/strom/netznutzung,2026-10-26,vnbdigital
 795,Stadtwerke Kleve GmbH,,https://www.stadtwerke-kleve.de,47533,Kleve,"Mittelspannung,Niederspannung",https://www.stadtwerke-kleve.de/netze/stromnetz/netznutzungsentgelte,2026-10-26,vnbdigital
-796,Dessauer Stromversorgung GmbH,,https://www.dvv-dessau.de/,06844,Dessau-Roßlau,"Mittelspannung,Niederspannung,Hochspannung",https://www.dvv-dessau.de/netze/,2026-10-26,vnbdigital
+796,Dessauer Stromversorgung GmbH,,https://www.dvv-dessau.de/,06844,Dessau-Roßlau,"Mittelspannung,Niederspannung,Hochspannung",https://www.dvv-dessau.de/netze/,2026-11-29,vnbdigital
 798,Netzgesellschaft Schwerin mbH (NGS),,https://www.ngs-schwerin.de,19061,Schwerin,"Mittelspannung,Niederspannung",https://www.ngs-schwerin.de/fuer-partner/netzentgelte,2026-10-26,vnbdigital
 799,Stadtwerke Annaberg-Buchholz Energie AG,,https://swa-b.de,09456,Annaberg-Buchholz,"Mittelspannung,Niederspannung",https://swa-b.de,2026-10-28,vnbdigital
 800,Stadtwerke Delitzsch GmbH,,https://www.sw-delitzsch.de,04509,Delitzsch,"Mittelspannung,Niederspannung",https://www.sw-delitzsch.de,2026-10-28,vnbdigital
@@ -742,7 +742,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 7772,stauferwerk GmbH & Co. KG,,https://www.stauferwerk.de/,73054,Eislingen,"Mittelspannung,Niederspannung",https://www.stauferwerk.de/netzzugang-entgelte,2026-10-26,vnbdigital
 7774,Weiler Wärme eG,,https://www.weilerwaerme.de,72285,Pfalzgrafenweiler,"Niederspannung,Mittelspannung",https://weilerwaerme.de/downloads/,2026-10-26,vnbdigital
 7775,Stadtwerke Steinfurt GmbH,,https://www.swst.de,48565,Steinfurt,"Mittelspannung,Niederspannung",https://www.swst.de/netze-marktkommunikation,2026-10-26,vnbdigital
-7778,Stromnetz Pullach GmbH,,https://www.stromnetz-pullach.de/,82049,Pullach i. Isartal,"Mittelspannung,Niederspannung",https://www.stromnetz-pullach.de/,2026-10-26,vnbdigital
+7778,Stromnetz Pullach GmbH,,https://www.stromnetz-pullach.de/,82049,Pullach i. Isartal,"Mittelspannung,Niederspannung",https://www.stromnetz-pullach.de/,2026-11-29,vnbdigital
 7779,Stadtwerke Vlotho Stromnetz GmbH,,https://stadtwerke-vlotho-stromnetz.de,32602,Vlotho,"Mittelspannung,Niederspannung",https://www.stadtwerke-vlotho-stromnetz.de/stromnetz/netzentgelte/,2026-10-26,vnbdigital
 7780,Ahrtal-Werke GmbH,,https://www.ahrtal-werke.de,53474,Bad Neuenahr-Ahrweiler,"Mittelspannung,Niederspannung",https://ahrtal-werke.de/netze/,2026-10-26,vnbdigital
 7787,LeineNetz GmbH,,https://www.leinenetz.de,31535,Neustadt,"Mittelspannung,Niederspannung",https://www.leinenetz.de/netzbetrieb/strom/netzentgelte-strom-1,2026-10-26,vnbdigital

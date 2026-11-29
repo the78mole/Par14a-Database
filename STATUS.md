@@ -1,24 +1,23 @@
 # Status der §14a-Preisdatenbank
 
-Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
+Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 ## 2027
 
-**667 von 754 VNB erfasst (88 %)**, 87 fehlen noch.
+**669 von 754 VNB erfasst (89 %)**, 85 fehlen noch.
 
 | Erfasst | Anzahl |
 |---|---:|
-| endgueltig | 1 |
-| vorlaeufig | 666 |
-| davon mit Modul-3-Zeitfenstern | 661 |
+| endgueltig | 2 |
+| vorlaeufig | 667 |
+| davon mit Modul-3-Zeitfenstern | 663 |
 
 ### Fehlende VNB nach Grund
 
 | Grund | Anzahl |
 |---|---:|
-| kein §14a-Preisblatt auf der Webseite gefunden | 52 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 34 |
-| §14a-PDF vorhanden, manuelle Prüfung offen | 1 |
+| kein §14a-Preisblatt auf der Webseite gefunden | 53 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 32 |
 
 <details><summary>Liste der fehlenden VNB 2027</summary>
 
@@ -31,6 +30,7 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 209 OsthessenNetz GmbH
 - 221 ELE Verteilnetz GmbH
 - 245 Stadtwerke Groß-Gerau Versorgungs GmbH
+- 257 Gemeindewerke Halstenbek
 - 274 Gemeindewerke Haßloch GmbH
 - 313 Rheinhessische Energie- und Wasserversorgungs-GmbH
 - 346 Licht-, Kraft- und Wasserwerke Kitzingen GmbH
@@ -81,13 +81,12 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 - 84 SWB Stadtwerke Biedenkopf GmbH
 - 136 Stadtwerke Deidesheim GmbH
-- 189 Elektrizitätswerk Leitlein GmbH & Co. KG
 - 248 Netzgesellschaft Gütersloh mbH
-- 257 Gemeindewerke Halstenbek
 - 273 Stadtwerk Haßfurt GmbH
 - 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH
 - 568 Stadtwerke Bad Saulgau
+- 620 Stadtwerke Sulzbach/Saar GmbH
 - 623 Müller Mühle GmbH & Co. KG Elektrizitätswerk Tauberrettersheim
 - 665 Stadtwerke Waldshut-Tiengen GmbH
 - 689 BEW Netze GmbH
@@ -112,11 +111,6 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7204 gemeinsames Kommunalunternehmen Oberes Egertal
 - 7547 SWL Übertragungsnetzgesellschaft mbH
 - 7774 Weiler Wärme eG
-- 7778 Stromnetz Pullach GmbH
-
-**§14a-PDF vorhanden, manuelle Prüfung offen**
-
-- 620 Stadtwerke Sulzbach/Saar GmbH
 
 </details>
 
@@ -134,8 +128,8 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 | Grund | Anzahl |
 |---|---:|
-| kein §14a-Preisblatt auf der Webseite gefunden | 14 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2026 | 8 |
+| kein §14a-Preisblatt auf der Webseite gefunden | 15 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2026 | 7 |
 
 <details><summary>Liste der fehlenden VNB 2026</summary>
 
@@ -144,6 +138,7 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 114 Stadtwerke Buchen GmbH & Co KG
 - 186 Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen eG
 - 245 Stadtwerke Groß-Gerau Versorgungs GmbH
+- 257 Gemeindewerke Halstenbek
 - 313 Rheinhessische Energie- und Wasserversorgungs-GmbH
 - 474 Elektrizitäts-Genossenschaft Nordhalben und
 - 562 VSE Verteilnetz GmbH
@@ -158,7 +153,6 @@ Stand: 2026-11-20 17:30 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 **§14a-PDF vorhanden, aber nicht eindeutig 2026**
 
-- 257 Gemeindewerke Halstenbek
 - 341 Fürstl. Fugger-Glött'sches Elektrizitätswerk
 - 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH

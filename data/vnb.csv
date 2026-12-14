@@ -72,7 +72,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 122,Butzbacher Netzbetrieb GmbH & Co. KG,,http://www.bng-butzbach.de/,35510,Butzbach,"Mittelspannung,Niederspannung",https://www.bng-butzbach.de/de/Stromnetz-der-Stadt-Butzbach/Netznutzung/,2026-10-26,vnbdigital
 123,Stadtwerke Buxtehude GmbH,,https://www.stadtwerke-buxtehude.de,21614,Buxtehude,"Mittelspannung,Niederspannung",https://www.gipsprojekt.de/featureGips/SW-Buxtehude/EnwgTool/Stromnetz/Netzzugang__Entgelte/Preisblaetter_Netznutzungsvertrag/,2026-10-26,vnbdigital
 124,Netze Calw GmbH,,https://netze-calw.de/,75365,Calw,"Mittelspannung,Niederspannung",https://netze-calw.de/strom/veroeffentlichungspflichten/,2026-10-26,vnbdigital
-126,SVO Netz GmbH,,https://www.svo-netz.de,29223,Celle,"Mittelspannung,Niederspannung",https://www.svo-netz.de/netz/stromnetz/netzentgelte-strom,2026-10-28,vnbdigital
+126,SVO Netz GmbH,,https://www.svo-netz.de,29223,Celle,"Mittelspannung,Niederspannung",https://www.svo-netz.de/netz/stromnetz/netzentgelte-strom,2026-12-13,vnbdigital
 127,Stadtwerke Cham GmbH,,https://www.Stadtwerke-Cham.de,93413,Cham,"Mittelspannung,Niederspannung",https://www.stadtwerke-cham.de/,2026-10-26,vnbdigital
 128,Stadtwerke Clausthal-Zellerfeld GmbH,,https://www.stadtwerke-clausthal.de,38678,Clausthal-Zellerfeld,"Mittelspannung,Niederspannung",https://www.stadtwerke-clausthal.de/clausthalGips/Gips?SessionMandant=Clausthal&Anwendung=EnWGKnotenAnzeigen&PrimaryId=3375&Mandantkuerzel=Clausthal&Navigation=J&WebPublisher.NavId=144494,2026-10-28,vnbdigital
 129,SÜC Energie und H2O GmbH,,https://www.suec.de/,96450,Coburg,"Mittelspannung,Niederspannung",https://www.suec.de/,2026-10-26,vnbdigital
@@ -333,7 +333,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 596,Elektrizitäts-Genossenschaft Schlachters eG,,https://eg-schlachters.de/downloads/,88138,Sigmarszell,"Mittelspannung,Niederspannung",https://eg-schlachters.de/downloads/,2026-11-12,vnbdigital
 597,Elektrizitätswerk Simbach GmbH,,https://www.e-werk-simbach.de,84359,Simbach am Inn,"Mittelspannung,Niederspannung",https://www.e-werk-simbach.de/veroeffentlichungen,2026-10-26,vnbdigital
 599,Thüga Energienetze GmbH,,https://www.thuega-netze.de,67105,Schifferstadt,"Hochspannung,Mittelspannung,Niederspannung",https://www.thuega-netze.de/marktpartner/,2026-10-28,vnbdigital
-601,GWS Gemeindewerke Sinzheim GmbH & Co. KG,,https://www.gw-sinzheim.de,76547,Sinzheim,"Mittelspannung,Niederspannung",https://www.gw-sinzheim.de/netze/stromnetz/,2026-10-26,vnbdigital
+601,GWS Gemeindewerke Sinzheim GmbH & Co. KG,,https://www.gw-sinzheim.de,76547,Sinzheim,"Mittelspannung,Niederspannung",https://www.gw-sinzheim.de/netze/stromnetz/,2026-12-13,vnbdigital
 602,Stadtwerke Soest GmbH,,https://stadtwerke-soest.de,59494,Soest,"Mittelspannung,Niederspannung",https://www.stadtwerke-soest.de/ueber-uns/netze/strom/netzentgelte,2026-10-26,vnbdigital
 603,SWS Netze Solingen GmbH,,https://www.netze-solingen.de,42655,Solingen,"Mittelspannung,Niederspannung",https://www.netze-solingen.de/marktpartner/veroeffentlichungspflichten-strom/netzentgelte,2026-10-26,vnbdigital
 604,Stadtwerke Soltau GmbH & Co. KG,,https://www.sw-soltau.de/,29614,Soltau,"Mittelspannung,Niederspannung",https://www.sw-soltau.de/netze/stromnetz/preisblaetter,2026-10-28,vnbdigital
@@ -345,7 +345,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 615,Stadtwerke Straubing Strom und Gas GmbH,,https://www.stadtwerke-straubing.com/,94315,Straubing,"Mittelspannung,Niederspannung",https://www.stadtwerke-straubing-netz.de,2026-10-28,vnbdigital
 619,Stromversorgung Sulz am Neckar GmbH,,https://www.stromversorgung-sulz.de,72172,Sulz a.N.,"Mittelspannung,Niederspannung",https://www.stromversorgung-sulz.de/startseite,2026-11-12,vnbdigital
 620,Stadtwerke Sulzbach/Saar GmbH,,http://www.stadtwerke-sulzbach.de,66280,Sulzbach,"Mittelspannung,Niederspannung",https://www.stadtwerke-sulzbach.de/simplecontentpage/11,2026-10-26,vnbdigital
-623,Müller Mühle GmbH & Co. KG Elektrizitätswerk Tauberrettersheim,,https://www.mueller-muehle.de,97285,Tauberrettersheim,"Mittelspannung,Niederspannung",https://www.mueller-muehle.de/netzentgeld.html,2026-10-26,vnbdigital
+623,Müller Mühle GmbH & Co. KG Elektrizitätswerk Tauberrettersheim,,https://www.mueller-muehle.de,97285,Tauberrettersheim,"Mittelspannung,Niederspannung",https://www.mueller-muehle.de/netzentgeld.html,2026-12-13,vnbdigital
 624,Elektrizitätswerk Tegernsee Carl Miller KG,,https://www.ewerk-tegernsee-netz.de,83684,Tegernsee,"Mittelspannung,Niederspannung",https://ewerk-tegernsee-netz.de/netzbetrieb/netznutzung/,2026-10-26,vnbdigital
 625,Stadtwerke Tirschenreuth,,https://www.stadtwerke-tir.de,95643,Tirschenreuth,"Mittelspannung,Niederspannung",https://www.stadtwerke-tir.de/strom/veroeffentlichungen,2026-10-26,vnbdigital
 629,strotög GmbH Strom aus Töging,,https://www.strotoeg.net,84513,Töging a. Inn,"Mittelspannung,Niederspannung",https://www.strotoeg.net/netz/netzentgelte/,2026-10-26,vnbdigital
@@ -698,7 +698,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 7597,Verteilnetz Plauen GmbH,,https://www.plauen-netz.de/,06184,Kabelsketal,"Mittelspannung,Niederspannung",https://www.plauen-netz.de/energie-beziehen/netznutzung/entgelte-f%C3%BCr-netznutzung,2026-10-26,vnbdigital
 7601,Energieversorgung Putzbrunn GmbH & Co. KG,,https://www.energieversorgung-putzbrunn.de,85640,Putzbrunn,"Mittelspannung,Niederspannung",https://www.energieversorgung-putzbrunn.de/de/strom/netzzugang/netzentgelte.html,2026-10-26,vnbdigital
 7607,Stadtwerke Brunsbüttel GmbH,,https://www.stadtwerke-brunsbuettel.de,25541,Brunsbüttel,"Mittelspannung,Niederspannung",https://netze.stadtwerke-brunsbuettel.de/netzentgelte-strom/,2026-10-28,vnbdigital
-7615,Netze Hechingen GmbH & Co. KG,,https://www.netze-hechingen.de,72379,Hechingen,"Mittelspannung,Niederspannung",https://www.netze-hechingen.de/stromanschluss/netznutzung/,2026-10-28,vnbdigital
+7615,Netze Hechingen GmbH & Co. KG,,https://www.netze-hechingen.de,72379,Hechingen,"Mittelspannung,Niederspannung",https://www.netze-hechingen.de/stromanschluss/netznutzung/,2026-12-13,vnbdigital
 7632,Saerbecker Ver- und Entsorgungsnetzgesellschaft,,https://saerve-online.de/,48369,Saerbeck,"Niederspannung,Mittelspannung",https://saerve-online.de/netzdaten/stromnetz/netzzugang-entgelte/,2026-10-26,vnbdigital
 7633,Stadtwerke Kaltenkirchen GmbH,,https://www.stadtwerke-kaltenkirchen.de,24568,Kaltenkirchen,"Mittelspannung,Niederspannung",https://www.stadtwerke-kaltenkirchen.de/de/Kopfnavigation/Netz/Stromnetz2/Immer-unter-Strom.html,2026-10-26,vnbdigital
 7634,EnR Energienetze Rudolstadt GmbH,,https://www.energienetze-rudolstadt.de,07407,Rudolstadt,"Mittelspannung,Niederspannung",https://www.energienetze-rudolstadt.de/strom/netzentgelte/,2026-10-26,vnbdigital

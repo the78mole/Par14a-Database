@@ -1,23 +1,24 @@
 # Status der §14a-Preisdatenbank
 
-Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
+Stand: 2026-12-13 12:46 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 ## 2027
 
-**669 von 754 VNB erfasst (89 %)**, 85 fehlen noch.
+**670 von 754 VNB erfasst (89 %)**, 84 fehlen noch.
 
 | Erfasst | Anzahl |
 |---|---:|
-| endgueltig | 2 |
-| vorlaeufig | 667 |
-| davon mit Modul-3-Zeitfenstern | 663 |
+| endgueltig | 28 |
+| vorlaeufig | 642 |
+| davon mit Modul-3-Zeitfenstern | 665 |
 
 ### Fehlende VNB nach Grund
 
 | Grund | Anzahl |
 |---|---:|
-| kein §14a-Preisblatt auf der Webseite gefunden | 53 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 32 |
+| kein §14a-Preisblatt auf der Webseite gefunden | 56 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 26 |
+| §14a-PDF vorhanden, manuelle Prüfung offen | 2 |
 
 <details><summary>Liste der fehlenden VNB 2027</summary>
 
@@ -30,7 +31,6 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 209 OsthessenNetz GmbH
 - 221 ELE Verteilnetz GmbH
 - 245 Stadtwerke Groß-Gerau Versorgungs GmbH
-- 257 Gemeindewerke Halstenbek
 - 274 Gemeindewerke Haßloch GmbH
 - 313 Rheinhessische Energie- und Wasserversorgungs-GmbH
 - 346 Licht-, Kraft- und Wasserwerke Kitzingen GmbH
@@ -42,14 +42,17 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 452 Stadtwerke Neuburg a. d. Donau
 - 474 Elektrizitäts-Genossenschaft Nordhalben und
 - 485 Oberhausener Netzgesellschaft mbH
+- 512 Gemeindewerke Peißenberg KU
 - 520 Stadtwerke Plattling
 - 562 VSE Verteilnetz GmbH
 - 602 Stadtwerke Soest GmbH
 - 635 SWT Stadtwerke Trier Versorgungs-GmbH
 - 670 Stadtwerke Wasserburg am Inn
+- 708 Stadtwerke Zirndorf GmbH
 - 712 Gemeindewerke Ebersdorf
 - 742 Stadtwerke - Altmärkische Gas-, Wasser- und Elektrizitätswerke GmbH Stendal
 - 792 Netzgesellschaft Potsdam GmbH
+- 911 Energie- und Wasserwerke Bautzen GmbH
 - 7001 Stadtwerke Weißwasser GmbH
 - 7013 Elektrizitätsvereinigung Böbing eG
 - 7021 Elektrizitätsgenossenschaft Engelsberg e.G.
@@ -57,6 +60,7 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7052 Stadtwerke Niesky GmbH
 - 7055 Stadtwerke OELSNITZ/V. GmbH
 - 7058 Elektrizitäts-Werk Ottersberg
+- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 - 7076 Stadtwerke Troisdorf GmbH
 - 7082 Stadtwerke Warburg GmbH
 - 7087 Stadtwerke Hammelburg GmbH
@@ -82,26 +86,20 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 84 SWB Stadtwerke Biedenkopf GmbH
 - 136 Stadtwerke Deidesheim GmbH
 - 248 Netzgesellschaft Gütersloh mbH
+- 257 Gemeindewerke Halstenbek
 - 273 Stadtwerk Haßfurt GmbH
-- 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH
 - 568 Stadtwerke Bad Saulgau
-- 620 Stadtwerke Sulzbach/Saar GmbH
-- 623 Müller Mühle GmbH & Co. KG Elektrizitätswerk Tauberrettersheim
 - 665 Stadtwerke Waldshut-Tiengen GmbH
 - 689 BEW Netze GmbH
-- 708 Stadtwerke Zirndorf GmbH
 - 726 SachsenNetze HS.HD GmbH
-- 743 Stadtwerke Geesthacht GmbH
 - 750 SachsenNetze GmbH
 - 766 Netzgesellschaft Forst (Lausitz) mbH & Co. KG
 - 779 Elektrizitätswerk Max Peißker
 - 875 Kraftwerk Köhlgartenwiese GmbH
-- 911 Energie- und Wasserwerke Bautzen GmbH
 - 992 Stadtwerke Burg Energienetze GmbH
 - 7035 Stadtwerke Hünfeld GmbH
 - 7048 Gemeindewerke Münchweiler AöR
-- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 - 7115 Gemeindewerke Waging a. See
 - 7116 Versorgungsbetrieb Waldbüttelbrunn GmbH
 - 7146 Gemeindewerke Wildeck
@@ -111,6 +109,11 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7204 gemeinsames Kommunalunternehmen Oberes Egertal
 - 7547 SWL Übertragungsnetzgesellschaft mbH
 - 7774 Weiler Wärme eG
+
+**§14a-PDF vorhanden, manuelle Prüfung offen**
+
+- 620 Stadtwerke Sulzbach/Saar GmbH
+- 743 Stadtwerke Geesthacht GmbH
 
 </details>
 
@@ -128,8 +131,8 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 | Grund | Anzahl |
 |---|---:|
-| kein §14a-Preisblatt auf der Webseite gefunden | 15 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2026 | 7 |
+| kein §14a-Preisblatt auf der Webseite gefunden | 16 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2026 | 6 |
 
 <details><summary>Liste der fehlenden VNB 2026</summary>
 
@@ -138,11 +141,12 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 114 Stadtwerke Buchen GmbH & Co KG
 - 186 Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen eG
 - 245 Stadtwerke Groß-Gerau Versorgungs GmbH
-- 257 Gemeindewerke Halstenbek
 - 313 Rheinhessische Energie- und Wasserversorgungs-GmbH
 - 474 Elektrizitäts-Genossenschaft Nordhalben und
+- 512 Gemeindewerke Peißenberg KU
 - 562 VSE Verteilnetz GmbH
 - 742 Stadtwerke - Altmärkische Gas-, Wasser- und Elektrizitätswerke GmbH Stendal
+- 911 Energie- und Wasserwerke Bautzen GmbH
 - 7024 Elektrizitätswerk Frammersbach
 - 7055 Stadtwerke OELSNITZ/V. GmbH
 - 7087 Stadtwerke Hammelburg GmbH
@@ -153,11 +157,10 @@ Stand: 2026-11-29 14:58 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 **§14a-PDF vorhanden, aber nicht eindeutig 2026**
 
+- 257 Gemeindewerke Halstenbek
 - 341 Fürstl. Fugger-Glött'sches Elektrizitätswerk
-- 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH
 - 751 Stadtwerke Güstrow GmbH
-- 911 Energie- und Wasserwerke Bautzen GmbH
 - 7146 Gemeindewerke Wildeck
 - 7547 SWL Übertragungsnetzgesellschaft mbH
 

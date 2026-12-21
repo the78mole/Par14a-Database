@@ -12,6 +12,10 @@
 [![Letzte Änderung](https://img.shields.io/github/last-commit/the78mole/Par14a-Database?label=letzte%20%C3%84nderung)](https://github.com/the78mole/Par14a-Database/commits/main)
 [![Online abfragen](https://img.shields.io/badge/online-abfragen-2457a6)](https://the78mole.github.io/Par14a-Database/)
 
+<p align="center">
+  <a href="https://the78mole.github.io/Par14a-Database/"><img src="docs/img/webapp-button.svg" width="760" alt="Preise online abfragen: §14a-Netzentgelte aller VNB, Modul 1, 2, 3, Suche nach PLZ oder Ort"></a>
+</p>
+
 Aktueller Fortschritt der Erfassung: [STATUS.md](STATUS.md)
 
 Datenbank der §14a-EnWG-Netzentgelte (Modul 1, 2, 3) für steuerbare Verbrauchseinrichtungen aller deutschen Verteilnetzbetreiber, je Jahr als SQLite-Release.

@@ -391,7 +391,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 686,Stadtwerke Wilster,,https://stadtwerke-wilster.de,25554,Wilster,Niederspannung,https://netze.stadtwerke-wilster.de/netzentgelte-strom/,2026-10-28,vnbdigital
 687,Stadtwerke Windsbach,,https://www.stadtwerke-windsbach.de,91575,Windsbach,"Mittelspannung,Niederspannung",https://www.stadtwerke-windsbach.de/tarife-gebuehren/netzentgelte,2026-10-26,vnbdigital
 688,Stadtwerke Winsen (Luhe) GmbH,,https://www.stw-winsen.de,21423,Winsen (Luhe),"Mittelspannung,Niederspannung",https://www.stw-winsen.de/de/Kopfnavigation/Netze1/EnWG/Stromnetz/,2026-10-26,vnbdigital
-689,BEW Netze GmbH,,https://www.bew-netze.de,51688,Wipperfürth,"Mittelspannung,Niederspannung",https://www.bew-netze.de/netznutzungsentgelte/,2026-10-26,vnbdigital
+689,BEW Netze GmbH,,https://www.bew-netze.de,51688,Wipperfürth,"Mittelspannung,Niederspannung",https://www.bew-netze.de/netznutzungsentgelte/,2026-12-21,vnbdigital
 690,Stadtwerke Witten GmbH,,https://netze.stadtwerke-witten.de/,58455,Witten,Niederspannung,https://netze.stadtwerke-witten.de/unser-netz/netzentgelte-strom,2026-10-26,vnbdigital
 693,Elektrizitätswerk Wörth an der Donau Rupert,,https://www.heider-energie.de,93086,Wörth a.d. Donau,"Mittelspannung,Niederspannung",https://www.heider-energie.de/elektrizitaetswerk/netznutzung/netznutzungsentgelte,2026-10-28,vnbdigital
 694,EZV Energie- und Service GmbH & Co. KG Untermain,,https://ezv-energie.de/,63939,Wörth am Main,"Mittelspannung,Niederspannung",https://ezv-energie.de/netz/stromnetz/,2026-10-26,vnbdigital
@@ -522,7 +522,7 @@ vnb_id,name,bdew_code,website,plz,ort,spannungsebenen,netzentgelt_seite_url,letz
 984,Stadtwerke Bad Bramstedt Netz GmbH,,https://www.badbramstedtnetz.de,24576,Bad Bramstedt,"Mittelspannung,Niederspannung",https://badbramstedtnetz.netzveroeffentlichung.com/stromnetz/netzzugang-und-entgelte/entgelte/,2026-10-26,vnbdigital
 987,Stadtwerke Walldorf GmbH & Co. KG,,https://www.stadtwerke-walldorf.de,69190,Walldorf,"Mittelspannung,Niederspannung",https://netze.stadtwerke-walldorf.de/stromnetz-2/,2026-10-26,vnbdigital
 988,Stadtwerke Fellbach GmbH,,https://www.stadtwerke-fellbach.de/,70736,Fellbach,"Mittelspannung,Niederspannung",https://www.stadtwerke-fellbach.de/de/Kopfnavigation/Netze1/,2026-10-28,vnbdigital
-992,Stadtwerke Burg Energienetze GmbH,,https://swben-burg.de/,39288,Burg,"Mittelspannung,Niederspannung",https://swben-burg.de/entgelte/,2026-10-26,vnbdigital
+992,Stadtwerke Burg Energienetze GmbH,,https://swben-burg.de/,39288,Burg,"Mittelspannung,Niederspannung",https://swben-burg.de/entgelte/,2026-12-21,vnbdigital
 1000,E.DIS Netz GmbH,,https://www.e-dis-netz.de/,15517,Fürstenwalde/Spree,"Hochspannung,Mittelspannung,Niederspannung",https://www.e-dis-netz.de/de/energie-anschliessen/netznutzung-strom/netzentgelte.html,2026-10-28,vnbdigital
 1009,Netzgesellschaft Bitterfeld-Wolfen mbH,,https://netz-bitterfeld-wolfen.de/,06766,Bitterfeld-Wolfen,"Mittelspannung,Niederspannung",https://www.netz-bitterfeld-wolfen.de/strom/netzzugang-netzentgelte,2026-10-26,vnbdigital
 1010,Netze ODR GmbH,,https://www.netze-odr.de,73479,Ellwangen (Jagst),"Mittelspannung,Niederspannung",https://www.netze-odr.de/veroeffentlichungen/strom,2026-10-26,vnbdigital

@@ -1,23 +1,23 @@
 # Status der §14a-Preisdatenbank
 
-Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
+Stand: 2026-12-21 19:40 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 ## 2027
 
-**671 von 754 VNB erfasst (89 %)**, 83 fehlen noch.
+**673 von 754 VNB erfasst (89 %)**, 81 fehlen noch.
 
 | Erfasst | Anzahl |
 |---|---:|
-| endgueltig | 116 |
-| vorlaeufig | 555 |
-| davon mit Modul-3-Zeitfenstern | 666 |
+| endgueltig | 351 |
+| vorlaeufig | 322 |
+| davon mit Modul-3-Zeitfenstern | 668 |
 
 ### Fehlende VNB nach Grund
 
 | Grund | Anzahl |
 |---|---:|
-| kein §14a-Preisblatt auf der Webseite gefunden | 55 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 26 |
+| kein §14a-Preisblatt auf der Webseite gefunden | 52 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 27 |
 | §14a-PDF vorhanden, manuelle Prüfung offen | 2 |
 
 <details><summary>Liste der fehlenden VNB 2027</summary>
@@ -46,12 +46,9 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 602 Stadtwerke Soest GmbH
 - 635 SWT Stadtwerke Trier Versorgungs-GmbH
 - 670 Stadtwerke Wasserburg am Inn
-- 708 Stadtwerke Zirndorf GmbH
 - 712 Gemeindewerke Ebersdorf
 - 742 Stadtwerke - Altmärkische Gas-, Wasser- und Elektrizitätswerke GmbH Stendal
-- 779 Elektrizitätswerk Max Peißker
 - 792 Netzgesellschaft Potsdam GmbH
-- 992 Stadtwerke Burg Energienetze GmbH
 - 7001 Stadtwerke Weißwasser GmbH
 - 7013 Elektrizitätsvereinigung Böbing eG
 - 7021 Elektrizitätsgenossenschaft Engelsberg e.G.
@@ -59,7 +56,6 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7052 Stadtwerke Niesky GmbH
 - 7055 Stadtwerke OELSNITZ/V. GmbH
 - 7058 Elektrizitäts-Werk Ottersberg
-- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 - 7076 Stadtwerke Troisdorf GmbH
 - 7082 Stadtwerke Warburg GmbH
 - 7087 Stadtwerke Hammelburg GmbH
@@ -67,6 +63,7 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7109 EVU Obernzell
 - 7113 Gemeindewerke Markt Stockstadt am Main
 - 7127 Gemeindewerke Nüdlingen
+- 7146 Gemeindewerke Wildeck
 - 7219 Elektrizitätswerk Rohmund GmbH
 - 7235 E-Werk Meckenheim/Pfalz
 - 7247 Stromversorgung Markt Egloffstein
@@ -91,17 +88,18 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 522 Stadtwerke Quickborn GmbH
 - 568 Stadtwerke Bad Saulgau
 - 665 Stadtwerke Waldshut-Tiengen GmbH
-- 689 BEW Netze GmbH
+- 708 Stadtwerke Zirndorf GmbH
 - 726 SachsenNetze HS.HD GmbH
 - 750 SachsenNetze GmbH
 - 766 Netzgesellschaft Forst (Lausitz) mbH & Co. KG
+- 779 Elektrizitätswerk Max Peißker
 - 875 Kraftwerk Köhlgartenwiese GmbH
 - 911 Energie- und Wasserwerke Bautzen GmbH
 - 7035 Stadtwerke Hünfeld GmbH
 - 7048 Gemeindewerke Münchweiler AöR
+- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 - 7115 Gemeindewerke Waging a. See
 - 7116 Versorgungsbetrieb Waldbüttelbrunn GmbH
-- 7146 Gemeindewerke Wildeck
 - 7168 Stadtwerke Wachenheim
 - 7190 Elektrizitätswerke Schönau Netze GmbH
 - 7202 EVU Späth e.K.
@@ -141,7 +139,6 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 186 Elektrizitäts- und Wasserversorgungsgenossenschaft Vagen eG
 - 245 Stadtwerke Groß-Gerau Versorgungs GmbH
 - 313 Rheinhessische Energie- und Wasserversorgungs-GmbH
-- 341 Fürstl. Fugger-Glött'sches Elektrizitätswerk
 - 474 Elektrizitäts-Genossenschaft Nordhalben und
 - 562 VSE Verteilnetz GmbH
 - 742 Stadtwerke - Altmärkische Gas-, Wasser- und Elektrizitätswerke GmbH Stendal
@@ -149,6 +146,7 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 7055 Stadtwerke OELSNITZ/V. GmbH
 - 7087 Stadtwerke Hammelburg GmbH
 - 7113 Gemeindewerke Markt Stockstadt am Main
+- 7146 Gemeindewerke Wildeck
 - 7219 Elektrizitätswerk Rohmund GmbH
 - 7247 Stromversorgung Markt Egloffstein
 - 7497 E-Werk Rohrdorf Josef Haimmerer
@@ -156,11 +154,11 @@ Stand: 2026-12-16 09:15 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 **§14a-PDF vorhanden, aber nicht eindeutig 2026**
 
 - 257 Gemeindewerke Halstenbek
+- 341 Fürstl. Fugger-Glött'sches Elektrizitätswerk
 - 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH
 - 751 Stadtwerke Güstrow GmbH
 - 911 Energie- und Wasserwerke Bautzen GmbH
-- 7146 Gemeindewerke Wildeck
 - 7547 SWL Übertragungsnetzgesellschaft mbH
 
 </details>

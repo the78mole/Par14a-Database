@@ -1,23 +1,23 @@
 # Status der §14a-Preisdatenbank
 
-Stand: 2026-12-21 19:40 UTC (wird nach jedem Arbeitsschritt aktualisiert)
+Stand: 2026-12-23 18:11 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 ## 2027
 
-**673 von 754 VNB erfasst (89 %)**, 81 fehlen noch.
+**676 von 754 VNB erfasst (90 %)**, 78 fehlen noch.
 
 | Erfasst | Anzahl |
 |---|---:|
-| endgueltig | 351 |
-| vorlaeufig | 322 |
-| davon mit Modul-3-Zeitfenstern | 668 |
+| endgueltig | 436 |
+| vorlaeufig | 240 |
+| davon mit Modul-3-Zeitfenstern | 671 |
 
 ### Fehlende VNB nach Grund
 
 | Grund | Anzahl |
 |---|---:|
 | kein §14a-Preisblatt auf der Webseite gefunden | 52 |
-| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 27 |
+| §14a-PDF vorhanden, aber nicht eindeutig 2027 | 24 |
 | §14a-PDF vorhanden, manuelle Prüfung offen | 2 |
 
 <details><summary>Liste der fehlenden VNB 2027</summary>
@@ -87,7 +87,6 @@ Stand: 2026-12-21 19:40 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 512 Gemeindewerke Peißenberg KU
 - 522 Stadtwerke Quickborn GmbH
 - 568 Stadtwerke Bad Saulgau
-- 665 Stadtwerke Waldshut-Tiengen GmbH
 - 708 Stadtwerke Zirndorf GmbH
 - 726 SachsenNetze HS.HD GmbH
 - 750 SachsenNetze GmbH
@@ -95,9 +94,7 @@ Stand: 2026-12-21 19:40 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 - 779 Elektrizitätswerk Max Peißker
 - 875 Kraftwerk Köhlgartenwiese GmbH
 - 911 Energie- und Wasserwerke Bautzen GmbH
-- 7035 Stadtwerke Hünfeld GmbH
 - 7048 Gemeindewerke Münchweiler AöR
-- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 - 7115 Gemeindewerke Waging a. See
 - 7116 Versorgungsbetrieb Waldbüttelbrunn GmbH
 - 7168 Stadtwerke Wachenheim
@@ -110,7 +107,7 @@ Stand: 2026-12-21 19:40 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 **§14a-PDF vorhanden, manuelle Prüfung offen**
 
 - 620 Stadtwerke Sulzbach/Saar GmbH
-- 743 Stadtwerke Geesthacht GmbH
+- 7066 Magistrat der Stadt Schlitz -Stadtwerke-
 
 </details>
 

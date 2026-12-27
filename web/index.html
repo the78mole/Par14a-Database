@@ -55,6 +55,7 @@ td.anteil span { display: inline-block; min-width: 4.2em; text-align: center; bo
 .ampel-gelb { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
 .ampel-rot { background: color-mix(in srgb, var(--ht) 22%, transparent); color: var(--ht); }
 .info { display: inline-block; width: 1.2em; height: 1.2em; line-height: 1.2em; text-align: center; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font-size: .75rem; font-weight: 600; cursor: help; margin-left: 6px; vertical-align: 1px; }
+td.knapp { width: 8.5em; white-space: normal; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
 .zf { display: grid; grid-template-columns: 2.5em 1fr; gap: 6px 10px; align-items: center; }
 .bar { position: relative; height: 22px; background: var(--st); border-radius: 4px; overflow: hidden; }
@@ -218,6 +219,72 @@ function rollout(ro) {
       ro.hinweise ? ` · ${ro.hinweise}` : "", quelle ? " · Quelle: " : "", quelle)];
 }
 
+// Preisobergrenzen des grundzuständigen Messstellenbetreibers, brutto €/a (§ 30 Abs. 1 Nr. 4 und Abs. 2, § 32 Abs. 1 MsbG,
+// Fassung vom 23.12.2025). Die Seite rechnet netto, zahl() schlägt bei "brutto" die USt wieder auf.
+const MESS_BRUTTO = { mme: 25, imsys: 50, imsysNb: 80, sbox: 50, sboxNb: 50 };
+const MESS = Object.fromEntries(Object.entries(MESS_BRUTTO).map(([k, v]) => [k, v / 1.19]));
+const MESS_INFO = "Preisobergrenzen des grundzuständigen Messstellenbetreibers, brutto pro Jahr (§§ 30, 32 MsbG):\n" +
+  "• moderne Messeinrichtung (digitaler Zähler ohne Kommunikation): 25 €\n" +
+  "• intelligentes Messsystem (iMSys) an einem Zählpunkt mit §14a-Vereinbarung: 50 € für den Anschlussnutzer, " +
+  "zusätzlich bis 80 € für den Netzbetreiber\n" +
+  "• Steuerbox (Steuerungseinrichtung) zusätzlich: bis 50 € für den Anschlussnehmer und bis 50 € für den Netzbetreiber\n\n" +
+  "Fällt der Zählpunkt unter mehrere Fälle (z. B. Verbrauch über 10.000 kWh/a oder PV über 7 kW), gilt die höchste " +
+  "Grenze (§ 30 Abs. 5 MsbG). Ein selbst gewählter (wettbewerblicher) Messstellenbetreiber ist an die Grenzen nicht gebunden. " +
+  "Die 50 € und 30 € in der Modul-1-Formel vieler Preisblätter sind Rechenwerte der BNetzA, nicht die Messkosten.";
+const BEZUG_INFO = "Modul 1 senkt nur das Netzentgelt, und das gesamte Netzentgelt kann nicht unter 0 € fallen. " +
+  "Ein Rest der Reduzierung verfällt und wird nicht mit den Kosten für iMSys oder Steuerbox verrechnet.\n\n" +
+  "Mindestbezug = (Mehrkosten − Grundpreis) ÷ Arbeitspreis, mit dem Standard-Netzentgelt dieses Netzbetreibers, " +
+  "aufgerundet auf 10 kWh. Es zählt der gesamte Netzbezug über den Zählpunkt, also auch Haushalt oder Wallbox, wenn sie " +
+  "am selben Zähler hängen. Dass der Grundpreis mitzählt, folgt aus der Formulierung vieler Preisblätter " +
+  "(„das gesamte Netzentgelt“), ist aber eine Auslegung. Mit Modul 3 gilt ein anderer Arbeitspreis, mit Modul 2 gibt es keine Pauschale.";
+
+// Netzbezug in kWh/a, ab dem das Netzentgelt den Betrag (netto €/a) erreicht; null ohne Arbeitspreis
+function bezugFuer(betrag, gp, ap) {
+  if (!ap) return null;
+  return Math.max(0, Math.ceil((betrag - gp) / (ap / 100) / 10) * 10);
+}
+
+function kwh(v) { return v == null ? "–" : v.toLocaleString("de-DE") + " kWh/a"; }
+
+function messkosten(pb) {
+  const info = text => el("span", { className: "info", title: text, tabIndex: 0, "aria-label": text }, "i");
+  const teile = [
+    el("h3", {}, "Messkosten (gesetzliche Obergrenzen)", info(MESS_INFO)),
+    el("table", {},
+      zeile("Moderne Messeinrichtung (ohne §14a)", zahl(MESS.mme, "€/a")),
+      zeile("Intelligentes Messsystem (iMSys) bei §14a", zahl(MESS.imsys, "€/a")),
+      zeile("Steuerbox zusätzlich", zahl(MESS.sbox, "€/a"))),
+    el("p", { className: "muted" }, `Höchstbeträge des grundzuständigen Messstellenbetreibers. Zusätzlich darf er dem Netzbetreiber ` +
+      `bis ${zahl(MESS.imsysNb, "€/a")} für das iMSys und bis ${zahl(MESS.sboxNb, "€/a")} für die Steuerbox berechnen.`)];
+  const m1 = pb.m1_reduzierung_eur_a, ap = pb.std_arbeitspreis_ct_kwh, gp = pb.std_grundpreis_eur_a;
+  if (m1 == null) return teile;
+  teile.push(el("h3", {}, "Ausgleich der Mehrkosten durch Modul 1", info(BEZUG_INFO)));
+  if (!ap) return [...teile, el("p", { className: "muted" }, "Ohne Arbeitspreis lässt sich der Mindestbezug nicht berechnen.")];
+  const faelle = [
+    ["iMSys statt moderner Messeinrichtung", MESS.imsys - MESS.mme],
+    ["iMSys mit Steuerbox statt moderner Messeinrichtung", MESS.imsys + MESS.sbox - MESS.mme],
+    ["Modul 1 voll ausgeschöpft", m1]];
+  const mitGp = gp != null && gp > 0;
+  const bezug = (betrag, g) => {
+    if (betrag > m1 + 1e-9) return "nie";
+    const v = bezugFuer(betrag, g, ap);
+    return v === 0 ? "Grundpreis reicht" : kwh(v);
+  };
+  const kopf = el("tr", {}, el("th", {}, "Mehrkosten pro Jahr"), el("td", { className: "num" }, "Betrag"),
+    el("td", { className: "num knapp" }, mitGp ? "Mindestbezug" : "Mindestbezug¹"),
+    mitGp ? el("td", { className: "num knapp" }, "ohne Grundpreis²") : null);
+  const zeilen = faelle.map(([name, betrag]) => el("tr", {}, el("th", {}, name), el("td", { className: "num" }, zahl(betrag, "€/a")),
+    el("td", { className: "num knapp" }, bezug(betrag, mitGp ? gp : 0)),
+    mitGp ? el("td", { className: "num knapp muted" }, bezug(betrag, 0)) : null));
+  teile.push(el("table", {}, kopf, ...zeilen), el("p", { className: "muted" },
+    `Mindestbezug: Netzbezug pro Jahr, ab dem das Netzentgelt (Arbeitspreis ${zahl(ap, "ct/kWh")}` +
+    (mitGp ? ` plus Grundpreis ${zahl(gp, "€/a")}) die Mehrkosten erreicht, sodass Modul 1 sie deckt. ` +
+      "² Falls die Reduzierung nur auf den Arbeitspreis angerechnet wird."
+      : `) die Mehrkosten erreicht. ¹ Kein Grundpreis erfasst, daher ohne Grundpreis gerechnet.`) +
+    (m1 < MESS.imsys + MESS.sbox - MESS.mme ? " Die Pauschale ist kleiner als die Mehrkosten für iMSys mit Steuerbox und gleicht sie nie ganz aus." : "")));
+  return teile;
+}
+
 function zeigen(id) {
   const v = daten.find(x => x.vnb_id === id);
   const d = $("detail");
@@ -251,7 +318,8 @@ function zeigen(id) {
         zeile("ST Standardtarif", zahl(pb.m3_st_ct_kwh, "ct/kWh"), pb.m3_st_ct_kwh != null ? "100 %" : ""),
         zeile("NT Niedertarif", zahl(pb.m3_nt_ct_kwh, "ct/kWh"), anteil(pb.m3_nt_ct_kwh, pb.m3_st_ct_kwh, "NT"))),
       ...(pb.m3_ht_ct_kwh != null || pb.zf ? [el("h3", {}, "Zeitfenster Modul 3"), ...zeitfenster(pb)] : []),
-      pb.hinweise ? el("p", { className: "muted" }, `Hinweis: ${pb.hinweise}`) : "");
+      pb.hinweise ? el("p", { className: "muted" }, `Hinweis: ${pb.hinweise}`) : "",
+      ...messkosten(pb));
   }
   d.append(...rollout(v.ro));
   d.hidden = false;

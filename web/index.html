@@ -56,6 +56,13 @@ td.anteil span { display: inline-block; min-width: 4.2em; text-align: center; bo
 .ampel-rot { background: color-mix(in srgb, var(--ht) 22%, transparent); color: var(--ht); }
 .info { display: inline-block; width: 1.2em; height: 1.2em; line-height: 1.2em; text-align: center; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font-size: .75rem; font-weight: 600; cursor: help; margin-left: 6px; vertical-align: 1px; }
 td.knapp { width: 8.5em; white-space: normal; }
+.betrag { font-weight: normal; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  table.vergleich { font-size: .85rem; }
+  table.vergleich th { width: auto; }
+  table.vergleich td.knapp { width: 6.5em; }
+  table.vergleich td.num { white-space: normal; padding: 6px 4px; }
+}
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
 .zf { display: grid; grid-template-columns: 2.5em 1fr; gap: 6px 10px; align-items: center; }
 .bar { position: relative; height: 22px; background: var(--st); border-radius: 4px; overflow: hidden; }
@@ -259,24 +266,28 @@ function messkosten(pb) {
   const m1 = pb.m1_reduzierung_eur_a, ap = pb.std_arbeitspreis_ct_kwh, gp = pb.std_grundpreis_eur_a;
   if (m1 == null) return teile;
   teile.push(el("h3", {}, "Ausgleich der Mehrkosten durch Modul 1", info(BEZUG_INFO)));
-  if (!ap) return [...teile, el("p", { className: "muted" }, "Ohne Arbeitspreis lässt sich der Mindestbezug nicht berechnen.")];
   const faelle = [
     ["iMSys statt moderner Messeinrichtung", MESS.imsys - MESS.mme],
     ["iMSys mit Steuerbox statt moderner Messeinrichtung", MESS.imsys + MESS.sbox - MESS.mme],
     ["Modul 1 voll ausgeschöpft", m1]];
+  if (!ap) {
+    const nie = faelle.filter(([, betrag]) => betrag > m1 + 1e-9).map(([name]) => name);
+    return [...teile, el("p", { className: "muted" }, "Ohne Arbeitspreis lässt sich der Mindestbezug nicht berechnen." +
+      (nie.length ? ` Die Pauschale ist kleiner als die Mehrkosten und gleicht sie nie ganz aus: ${nie.join(", ")}.` : ""))];
+  }
   const mitGp = gp != null && gp > 0;
   const bezug = (betrag, g) => {
     if (betrag > m1 + 1e-9) return "nie";
     const v = bezugFuer(betrag, g, ap);
     return v === 0 ? "Grundpreis reicht" : kwh(v);
   };
-  const kopf = el("tr", {}, el("th", {}, "Mehrkosten pro Jahr"), el("td", { className: "num" }, "Betrag"),
+  const kopf = el("tr", {}, el("th", {}, "Mehrkosten pro Jahr"),
     el("td", { className: "num knapp" }, mitGp ? "Mindestbezug" : "Mindestbezug¹"),
     mitGp ? el("td", { className: "num knapp" }, "ohne Grundpreis²") : null);
-  const zeilen = faelle.map(([name, betrag]) => el("tr", {}, el("th", {}, name), el("td", { className: "num" }, zahl(betrag, "€/a")),
+  const zeilen = faelle.map(([name, betrag]) => el("tr", {}, el("th", {}, name, el("div", { className: "muted betrag" }, zahl(betrag, "€/a"))),
     el("td", { className: "num knapp" }, bezug(betrag, mitGp ? gp : 0)),
     mitGp ? el("td", { className: "num knapp muted" }, bezug(betrag, 0)) : null));
-  teile.push(el("table", {}, kopf, ...zeilen), el("p", { className: "muted" },
+  teile.push(el("table", { className: "vergleich" }, kopf, ...zeilen), el("p", { className: "muted" },
     `Mindestbezug: Netzbezug pro Jahr, ab dem das Netzentgelt (Arbeitspreis ${zahl(ap, "ct/kWh")}` +
     (mitGp ? ` plus Grundpreis ${zahl(gp, "€/a")}) die Mehrkosten erreicht, sodass Modul 1 sie deckt. ` +
       "² Falls die Reduzierung nur auf den Arbeitspreis angerechnet wird."

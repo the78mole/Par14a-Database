@@ -30,7 +30,7 @@ Die fertigen Datenbanken liegen in den Releases, je Jahr ein Release `daten-<jah
 
 Online: **https://the78mole.github.io/Par14a-Database/**
 
-Unter `web/` liegt eine kleine statische Abfrageseite (Suche nach Netzbetreiber, PLZ oder Ort, Jahr wählbar, Modul 1/2/3 mit Zeitfenstern und Links aufs Preisblatt). Sie wird bei jeder Änderung in `data/` per GitHub Actions auf GitHub Pages veröffentlicht (Einstellung *Settings → Pages → Source: GitHub Actions*). Lokal ansehen:
+Unter `web/` liegt eine kleine statische Abfrageseite (Suche nach Netzbetreiber, PLZ oder Ort, Jahr wählbar, Modul 1/2/3 mit Zeitfenstern und Links aufs Preisblatt, gesetzliche Obergrenzen der Messkosten für iMSys und Steuerbox sowie der Netzbezug, ab dem Modul 1 diese Mehrkosten ausgleicht). Sie wird bei jeder Änderung in `data/` per GitHub Actions auf GitHub Pages veröffentlicht (Einstellung *Settings → Pages → Source: GitHub Actions*). Lokal ansehen:
 
 ```sh
 python scripts/build_web.py && python -m http.server -d dist/web

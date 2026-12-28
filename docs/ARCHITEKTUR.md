@@ -45,7 +45,7 @@ pages.yml:   build_web.py → dist/web (index.html + daten/<jahr>.json) → GitH
 
 | Ergebnis | Schnittstelle |
 |---|---|
-| `par14a_<jahr>.sqlite` | SQLite-Datenbank mit den Tabellen aus [schema.sql](../schema.sql): `vnb`, `preisblatt`, `m3_zeitfenster`, `rollout_quote`, `meta` (Version, Commit, Lizenz) |
+| `par14a_<jahr>.sqlite` | SQLite-Datenbank mit den Tabellen aus [schema.sql](../schema.sql): `vnb`, `preisblatt`, `m3_zeitfenster`, `rollout_quote`, `netzform`, `meta` (Version, Commit, Lizenz) |
 | `par14a_<jahr>.sqlite.sha256` | Prüfsumme im Format von `sha256sum` |
 | Webseite | statisches HTML/JavaScript ohne Server-Logik; liest `daten/jahre.json` und `daten/<jahr>.json`, keine Cookies, keine Eingaben werden gesendet |
 | `daten/badge.json` | shields.io-Endpoint für das README-Badge |

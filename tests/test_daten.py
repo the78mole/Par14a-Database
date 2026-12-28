@@ -103,3 +103,22 @@ def test_zeitfenster(jahr):
         belegt.sort()
         for (_, bis_a, a), (von_b, _, b) in zip(belegt, belegt[1:], strict=False):
             assert bis_a <= von_b, f"{jahr}: VNB {vid} Q{q}: {a} überschneidet {b}"
+
+
+NETZFORM_ART = {"TAB", "TAB-Ergaenzung", "Webseite", "Hinweis"}
+
+
+def test_netzform(vnb_ids):
+    rows = lies(ROOT / "data" / "netzform.csv")
+    assert list(rows[0]) == spalten("netzform")
+    ids = [r["vnb_id"] for r in rows]
+    assert len(ids) == len(set(ids)), "doppelte vnb_id in data/netzform.csv"
+    for r in rows:
+        vid = r["vnb_id"]
+        assert vid in vnb_ids, f"Netzform für unbekannten VNB {vid}"
+        assert r["netzform"] in {"TN", "TT", "TN/TT"}, f"VNB {vid}: Netzform {r['netzform']!r}"
+        assert r["quelle_art"] in NETZFORM_ART, f"VNB {vid}: quelle_art {r['quelle_art']!r}"
+        assert r["angabe"].strip(), f"VNB {vid}: Netzform ohne Angabe"
+        assert DATUM.fullmatch(r["abgerufen_am"]), f"VNB {vid}: abgerufen_am {r['abgerufen_am']!r}"
+        # ohne Fundstelle nur mit Hinweis, woher die Angabe stammt
+        assert r["quelle_url"].startswith("https://") or r["hinweise"], f"VNB {vid}: weder Quelle noch Hinweis"

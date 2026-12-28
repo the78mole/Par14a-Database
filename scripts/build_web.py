@@ -16,7 +16,7 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def jahr_json(jahr, vnbs, rollout):
+def jahr_json(jahr, vnbs, rollout, netzform=None):
     pbs = {r["vnb_id"]: r for r in read(ROOT / "data" / jahr / "preisblatt.csv") if r["jahr"] == jahr}
     zf = {}
     for r in read(ROOT / "data" / jahr / "m3_zeitfenster.csv"):
@@ -37,6 +37,10 @@ def jahr_json(jahr, vnbs, rollout):
             e["ro"].update({k: float(ro[k]) for k in ("quote_pflicht", "quote_mit_optional") if ro[k]})
             if ro["kooperation"]:
                 e["ro"]["kooperation"] = True
+        nf = (netzform or {}).get(v["vnb_id"])
+        if nf:
+            e["nf"] = {k: nf[k] for k in ("netzform", "angabe", "ausnahmen", "quelle_url", "abgerufen_am", "hinweise")
+                       if nf[k]}
         out.append(e)
     return out
 
@@ -47,9 +51,10 @@ def main(ziel):
     (ziel / "daten").mkdir()
     vnbs = read(ROOT / "data" / "vnb.csv")
     rollout = {r["vnb_id"]: r for r in read(ROOT / "data" / "rollout_quote.csv")}
+    netzform = {r["vnb_id"]: r for r in read(ROOT / "data" / "netzform.csv")}
     jahre = sorted((p.name for p in (ROOT / "data").iterdir() if p.is_dir() and p.name.isdigit()), reverse=True)
     for j in jahre:
-        daten = jahr_json(j, vnbs, rollout)
+        daten = jahr_json(j, vnbs, rollout, netzform)
         (ziel / "daten" / f"{j}.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")),
                                                   encoding="utf-8")
         print(f"{j}.json: {sum('pb' in e for e in daten)} von {len(daten)} VNB mit Preisblatt")

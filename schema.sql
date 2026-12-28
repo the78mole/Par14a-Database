@@ -67,6 +67,20 @@ CREATE TABLE IF NOT EXISTS rollout_quote (
   abgerufen_am        DATE
 );
 
+-- Netzform (Systemart nach Art der Erdverbindung, DIN VDE 0100-100) im Niederspannungsnetz des VNB, soweit er sie
+-- veröffentlicht, meist in der TAB-Ergänzung. Gilt für das Netz an der Übergabestelle (Hausanschlusskasten), nicht für
+-- die Kundenanlage. Für eine einzelne Adresse verbindlich ist nur die Auskunft des Netzbetreibers.
+CREATE TABLE IF NOT EXISTS netzform (
+  vnb_id        TEXT PRIMARY KEY REFERENCES vnb(vnb_id),
+  netzform      TEXT NOT NULL CHECK (netzform IN ('TN','TT','TN/TT')),  -- TN/TT = gebietsabhängig
+  angabe        TEXT,                    -- Aussage des VNB, wörtlich oder knapp zusammengefasst
+  ausnahmen     TEXT,                    -- genannte Ausnahmen, z. B. Freileitungsanschlüsse im TT-System
+  quelle_url    TEXT,                    -- Dokument oder Seite mit der Aussage
+  quelle_art    TEXT,                    -- TAB | TAB-Ergaenzung | Webseite | Hinweis
+  abgerufen_am  DATE,
+  hinweise      TEXT
+);
+
 -- Herkunft der Datenbank: Version (Datum und Commit des Datenstands), Bauzeit. Eine Zeile je Schlüssel.
 CREATE TABLE IF NOT EXISTS meta (
   schluessel TEXT PRIMARY KEY,           -- version, jahr, commit, lizenz, gebaut_am

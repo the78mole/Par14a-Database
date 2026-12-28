@@ -39,7 +39,8 @@ def jahr_json(jahr, vnbs, rollout, netzform=None):
                 e["ro"]["kooperation"] = True
         nf = (netzform or {}).get(v["vnb_id"])
         if nf:
-            e["nf"] = {k: nf[k] for k in ("netzform", "angabe", "ausnahmen", "quelle_url", "abgerufen_am", "hinweise")
+            e["nf"] = {k: nf[k] for k in ("netzform", "angabe", "ausnahmen", "quelle_url", "quelle_art",
+                                             "abgerufen_am", "hinweise")
                        if nf[k]}
         out.append(e)
     return out

@@ -236,9 +236,10 @@ const NETZFORM_INFO = "Netzform (System nach Art der Erdverbindung) des Niedersp
 function netzform(nf) {
   const titel = el("h3", {}, "Netzform im Niederspannungsnetz",
     el("span", { className: "info", title: NETZFORM_INFO, tabIndex: 0, "aria-label": NETZFORM_INFO }, "i"));
-  if (!nf) return [titel, el("p", { className: "muted" }, "Keine veröffentlichte Angabe gefunden.")];
+  if (!nf) return [titel, el("p", { className: "muted" }, "Für diesen Netzbetreiber ist keine Netzform erfasst.")];
   const name = { TN: "TN-System", TT: "TT-System", "TN/TT": "gebietsabhängig (TN oder TT)" }[nf.netzform] || nf.netzform;
-  const quelle = sicher(nf.quelle_url) && el("a", { href: nf.quelle_url, target: "_blank", rel: "noopener" }, "Quelle");
+  const art = { TAB: "TAB", "TAB-Ergaenzung": "TAB-Ergänzung", Webseite: "Webseite", Hinweis: "Hinweisblatt" }[nf.quelle_art];
+  const quelle = sicher(nf.quelle_url) && el("a", { href: nf.quelle_url, target: "_blank", rel: "noopener" }, art ? `Quelle (${art})` : "Quelle");
   return [titel,
     el("table", {}, zeile("Netzform", name), ...(nf.ausnahmen ? [zeile("Ausnahmen", nf.ausnahmen)] : [])),
     el("p", { className: "muted" }, nf.angabe, nf.hinweise ? ` · ${nf.hinweise}` : "", quelle ? " · " : "", quelle)];

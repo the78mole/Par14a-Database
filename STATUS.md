@@ -1,6 +1,6 @@
 # Status der §14a-Preisdatenbank
 
-Stand: 2026-12-26 19:20 UTC (wird nach jedem Arbeitsschritt aktualisiert)
+Stand: 2026-12-28 22:12 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 ## 2027
 
@@ -8,8 +8,8 @@ Stand: 2026-12-26 19:20 UTC (wird nach jedem Arbeitsschritt aktualisiert)
 
 | Erfasst | Anzahl |
 |---|---:|
-| endgueltig | 442 |
-| vorlaeufig | 234 |
+| endgueltig | 472 |
+| vorlaeufig | 204 |
 | davon mit Modul-3-Zeitfenstern | 671 |
 
 ### Fehlende VNB nach Grund

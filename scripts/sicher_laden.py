@@ -6,7 +6,8 @@ prüft get() vor jedem Abruf und vor jeder Weiterleitung, dass der Host ausschli
 IP-Adressen auflöst. Weiterleitungen folgt get() selbst, Hop für Hop, statt sie requests zu überlassen.
 
 Grenze: Zwischen Prüfung und Verbindung löst requests den Namen erneut auf. Ein DNS-Server, der in
-dieser Zeit die Antwort wechselt (DNS-Rebinding), wird damit nicht ausgeschlossen.
+dieser Zeit die Antwort wechselt (DNS-Rebinding), wird damit nicht ausgeschlossen. Ist ein Proxy
+konfiguriert (HTTPS_PROXY), löst der Proxy den Namen selbst auf; seine Sicht auf das Netz prüft get() nicht.
 """
 import ipaddress
 import socket

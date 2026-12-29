@@ -226,6 +226,25 @@ function rollout(ro) {
       ro.hinweise ? ` · ${ro.hinweise}` : "", quelle ? " · Quelle: " : "", quelle)];
 }
 
+const NETZFORM_INFO = "Netzform (System nach Art der Erdverbindung) des Niederspannungsnetzes an der Übergabestelle, " +
+  "wie der Netzbetreiber sie in seinen Technischen Anschlussbedingungen (TAB) oder auf seiner Webseite angibt.\n" +
+  "• TN: Schutzleiter und Neutralleiter kommen aus dem Netz (meist TN-C bis zum Hausanschlusskasten)\n" +
+  "• TT: die Kundenanlage braucht einen eigenen Erder\n" +
+  "• TN/TT: je nach Ortsteil oder Netzgebiet verschieden\n\n" +
+  "Für eine einzelne Adresse verbindlich ist nur die Auskunft des Netzbetreibers.";
+
+function netzform(nf) {
+  const titel = el("h3", {}, "Netzform im Niederspannungsnetz",
+    el("span", { className: "info", title: NETZFORM_INFO, tabIndex: 0, "aria-label": NETZFORM_INFO }, "i"));
+  if (!nf) return [titel, el("p", { className: "muted" }, "Für diesen Netzbetreiber ist keine Netzform erfasst.")];
+  const name = { TN: "TN-System", TT: "TT-System", "TN/TT": "gebietsabhängig (TN oder TT)" }[nf.netzform] || nf.netzform;
+  const art = { TAB: "TAB", "TAB-Ergaenzung": "TAB-Ergänzung", Webseite: "Webseite", Hinweis: "Hinweisblatt" }[nf.quelle_art];
+  const quelle = sicher(nf.quelle_url) && el("a", { href: nf.quelle_url, target: "_blank", rel: "noopener" }, art ? `Quelle (${art})` : "Quelle");
+  return [titel,
+    el("table", {}, zeile("Netzform", name), ...(nf.ausnahmen ? [zeile("Ausnahmen", nf.ausnahmen)] : [])),
+    el("p", { className: "muted" }, nf.angabe, nf.hinweise ? ` · ${nf.hinweise}` : "", quelle ? " · " : "", quelle)];
+}
+
 // Preisobergrenzen des grundzuständigen Messstellenbetreibers, brutto €/a (§ 30 Abs. 1 Nr. 4 und Abs. 2, § 32 Abs. 1 MsbG,
 // Fassung vom 23.12.2025). Die Seite rechnet netto, zahl() schlägt bei "brutto" die USt wieder auf.
 const MESS_BRUTTO = { mme: 25, imsys: 50, imsysNb: 80, sbox: 50, sboxNb: 50 };
@@ -332,6 +351,7 @@ function zeigen(id) {
       pb.hinweise ? el("p", { className: "muted" }, `Hinweis: ${pb.hinweise}`) : "",
       ...messkosten(pb));
   }
+  d.append(...netzform(v.nf));
   d.append(...rollout(v.ro));
   d.hidden = false;
   document.title = `${v.name} · §14a-Netzentgelte ${jahr}`;

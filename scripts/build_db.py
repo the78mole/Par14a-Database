@@ -1,4 +1,4 @@
-"""Baut data/vnb.csv + data/<jahr>/*.csv zu dist/par14a_<jahr>.sqlite zusammen."""
+"""Baut data/vnb.csv, data/rollout_quote.csv, data/netzform.csv + data/<jahr>/*.csv zu dist/par14a_<jahr>.sqlite zusammen."""
 import csv, datetime, sqlite3, subprocess, sys
 from pathlib import Path
 
@@ -54,6 +54,7 @@ def build(jahr):
     con.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     n_vnb = load(con, "vnb", ROOT / "data" / "vnb.csv")
     n_ro = load(con, "rollout_quote", ROOT / "data" / "rollout_quote.csv")
+    n_nf = load(con, "netzform", ROOT / "data" / "netzform.csv")
     n_pb = load(con, "preisblatt", ROOT / "data" / str(jahr) / "preisblatt.csv", jahr)
     # CSV kompakt (eine Zeile je Quartal), Tabelle normalisiert (eine Zeile je Fenster)
     zf = ROOT / "data" / str(jahr) / "m3_zeitfenster.csv"
@@ -65,7 +66,7 @@ def build(jahr):
         ("gebaut_am", datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"))])
     con.commit()
     con.close()
-    print(f"{out.name} ({v}): {n_vnb} VNB, {n_pb} Preisblätter, {n_zf} Zeitfenster, {n_ro} Roll-out-Quoten")
+    print(f"{out.name} ({v}): {n_vnb} VNB, {n_pb} Preisblätter, {n_zf} Zeitfenster, {n_ro} Roll-out-Quoten, {n_nf} Netzformen")
 
 
 if __name__ == "__main__":

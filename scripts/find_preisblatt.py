@@ -13,11 +13,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
+import sicher_laden
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Par14a-Database"}
+MAX_BYTES = 50 * 1024 * 1024
 STRONG = re.compile(r"netzentgelt|netznutzung|preisbl|entgelt|14a|steuerbar|veröffentlich|veroeffentlich|"
                     r"netzzugang|pflichtangabe|preise", re.I)
 NAV = re.compile(r"netz|strom|download|service|marktpartner|lieferant|regulier|publikation|info", re.I)
@@ -43,7 +45,7 @@ def crawl(start, maxpages):
             continue
         seen.add(url)
         try:
-            r = s.get(url, timeout=20)
+            r = sicher_laden.get(url, s, max_bytes=MAX_BYTES, timeout=20)
         except (requests.RequestException, ValueError):
             continue
         pages += 1
@@ -82,7 +84,7 @@ def crawl(start, maxpages):
 
 def analyse(url):
     try:
-        r = requests.get(url, headers=UA, timeout=60)
+        r = sicher_laden.get(url, max_bytes=MAX_BYTES, headers=UA, timeout=60)
     except (requests.RequestException, ValueError) as e:
         return {"fehler": str(e)}
     if not r.content.startswith(b"%PDF") and "html" in r.headers.get("content-type", ""):
@@ -92,7 +94,7 @@ def analyse(url):
             h = up.urljoin(r.url, a["href"])
             if re.search(r"\.pdf|dlm|download", h, re.I) and h != url:
                 try:
-                    r2 = requests.get(h, headers=UA, timeout=60)
+                    r2 = sicher_laden.get(h, max_bytes=MAX_BYTES, headers=UA, timeout=60)
                 except (requests.RequestException, ValueError):
                     continue
                 if r2.content.startswith(b"%PDF"):

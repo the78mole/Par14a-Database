@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
+import sicher_laden
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
@@ -21,7 +22,7 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Par14a-Database"}
 def pruefe(row):
     url, alt = row["preisblatt_url"], row["pdf_sha256"]
     try:
-        r = requests.get(url, headers=UA, timeout=60)
+        r = sicher_laden.get(url, max_bytes=50 * 1024 * 1024, headers=UA, timeout=60)
     except (requests.RequestException, ValueError) as e:
         return "fehler", "", type(e).__name__
     if r.status_code != 200:

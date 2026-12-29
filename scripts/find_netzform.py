@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
+import sicher_laden
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,19 +70,9 @@ def same_site(url, host):
 
 
 def laden(url, session=None):
-    """GET mit Größenlimit; liefert (Response, Inhalt) oder wirft requests.RequestException/ValueError."""
-    r = (session or requests).get(url, headers=UA, timeout=60, stream=True)
-    if int(r.headers.get("content-length") or 0) > MAX_BYTES:
-        r.close()
-        raise ValueError(f"größer als {MAX_BYTES} Bytes")
-    teile, n = [], 0
-    for chunk in r.iter_content(65536):
-        n += len(chunk)
-        if n > MAX_BYTES:
-            r.close()
-            raise ValueError(f"größer als {MAX_BYTES} Bytes")
-        teile.append(chunk)
-    return r, b"".join(teile)
+    """GET nur zu öffentlichen Adressen, mit Größenlimit; liefert (Response, Inhalt)."""
+    r = sicher_laden.get(url, session, max_bytes=MAX_BYTES, headers=UA, timeout=60)
+    return r, r.content
 
 
 def crawl(start, maxpages):

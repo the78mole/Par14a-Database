@@ -12,9 +12,12 @@ import ipaddress
 import socket
 import urllib.parse as up
 
-import requests
 
 MAX_WEITERLEITUNGEN = 10
+
+
+class ZuVieleWeiterleitungen(ValueError):
+    """Mehr als MAX_WEITERLEITUNGEN Weiterleitungen."""
 
 
 class UnsichereAdresse(ValueError):
@@ -60,11 +63,16 @@ def pruefe_url(url):
 def get(url, session=None, max_bytes=None, **kwargs):
     """requests.get mit Adressprüfung je Hop und optionalem Größenlimit; der Inhalt ist danach geladen (r.content).
 
-    Wirft UnsichereAdresse, requests.RequestException oder ValueError (Größenlimit überschritten).
+    Wirft UnsichereAdresse, ZuVieleWeiterleitungen, requests.RequestException oder ValueError
+    (Größenlimit überschritten).
     """
     kwargs.pop("allow_redirects", None)
     kwargs.pop("stream", None)
-    s = session or requests
+    if session is None:
+        import requests  # erst hier, damit Tests ohne requests auskommen
+
+        session = requests
+    s = session
     for _ in range(MAX_WEITERLEITUNGEN + 1):
         pruefe_url(url)
         r = s.get(url, allow_redirects=False, stream=True, **kwargs)
@@ -74,7 +82,7 @@ def get(url, session=None, max_bytes=None, **kwargs):
             continue
         laden(r, max_bytes)
         return r
-    raise requests.TooManyRedirects(f"mehr als {MAX_WEITERLEITUNGEN} Weiterleitungen")
+    raise ZuVieleWeiterleitungen(f"mehr als {MAX_WEITERLEITUNGEN} Weiterleitungen")
 
 
 def laden(r, max_bytes):

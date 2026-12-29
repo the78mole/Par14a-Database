@@ -2,7 +2,6 @@
 import socket
 
 import pytest
-import requests
 import sicher_laden
 from sicher_laden import UnsichereAdresse, pruefe_url
 
@@ -83,5 +82,5 @@ def test_groessenlimit():
 def test_zu_viele_weiterleitungen():
     u = "https://oeffentlich.example/schleife"
     s = Sitzung({u: Antwort(u, 302, {"location": u})})
-    with pytest.raises(requests.TooManyRedirects):
+    with pytest.raises(sicher_laden.ZuVieleWeiterleitungen):
         sicher_laden.get(u, s)

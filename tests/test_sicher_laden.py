@@ -5,7 +5,7 @@ import pytest
 import sicher_laden
 from sicher_laden import UnsichereAdresse, pruefe_url
 
-DNS = {"oeffentlich.example": ["93.184.216.34"], "intern.example": ["192.168.1.10"],
+DNS = {"oeffentlich.example": ["93.184.216.34"], "anderer.example": ["93.184.216.35"], "intern.example": ["192.168.1.10"],
        "gemischt.example": ["93.184.216.34", "10.0.0.1"], "v6intern.example": ["fd00::1"],
        "gemappt.example": ["::ffff:127.0.0.1"]}
 
@@ -84,3 +84,15 @@ def test_zu_viele_weiterleitungen():
     s = Sitzung({u: Antwort(u, 302, {"location": u})})
     with pytest.raises(sicher_laden.ZuVieleWeiterleitungen):
         sicher_laden.get(u, s)
+    assert len(s.abgerufen) == sicher_laden.MAX_WEITERLEITUNGEN + 1
+
+
+def test_anmeldedaten_nicht_an_fremden_host():
+    s = Sitzung({"https://oeffentlich.example/a": Antwort("https://oeffentlich.example/a", 302,
+                                                          {"location": "https://anderer.example/b"}),
+                 "https://anderer.example/b": Antwort("https://anderer.example/b", body=b"ok")})
+    gesehen = []
+    get = s.get
+    s.get = lambda url, **kw: (gesehen.append(kw.get("headers")), get(url, **kw))[1]
+    sicher_laden.get("https://oeffentlich.example/a", s, headers={"Authorization": "x", "User-Agent": "y"})
+    assert gesehen == [{"Authorization": "x", "User-Agent": "y"}, {"User-Agent": "y"}]

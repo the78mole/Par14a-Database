@@ -68,21 +68,37 @@ def get(url, session=None, max_bytes=None, **kwargs):
     """
     kwargs.pop("allow_redirects", None)
     kwargs.pop("stream", None)
-    if session is None:
+    eigene = session is None
+    if eigene:
         import requests  # erst hier, damit Tests ohne requests auskommen
 
-        session = requests
-    s = session
-    for _ in range(MAX_WEITERLEITUNGEN + 1):
-        pruefe_url(url)
-        r = s.get(url, allow_redirects=False, stream=True, **kwargs)
-        if r.is_redirect and r.headers.get("location"):
-            url = up.urljoin(r.url, r.headers["location"])
-            r.close()
-            continue
-        laden(r, max_bytes)
-        return r
-    raise ZuVieleWeiterleitungen(f"mehr als {MAX_WEITERLEITUNGEN} Weiterleitungen")
+        session = requests.Session()  # eine Sitzung über alle Hops, damit Cookies erhalten bleiben
+    try:
+        for _ in range(MAX_WEITERLEITUNGEN + 1):
+            pruefe_url(url)
+            r = session.get(url, allow_redirects=False, stream=True, **kwargs)
+            if r.is_redirect and r.headers.get("location"):
+                neu = up.urljoin(r.url, r.headers["location"])
+                r.close()
+                if up.urlsplit(neu).netloc != up.urlsplit(url).netloc:
+                    kwargs = ohne_anmeldedaten(kwargs)
+                url = neu
+                continue
+            laden(r, max_bytes)
+            return r
+        raise ZuVieleWeiterleitungen(f"mehr als {MAX_WEITERLEITUNGEN} Weiterleitungen")
+    finally:
+        if eigene:
+            session.close()
+
+
+def ohne_anmeldedaten(kwargs):
+    """Anmeldedaten nicht an einen anderen Host weitergeben (wie requests bei eigenen Weiterleitungen)."""
+    kwargs = {k: v for k, v in kwargs.items() if k != "auth"}
+    if kwargs.get("headers"):
+        kwargs["headers"] = {k: v for k, v in kwargs["headers"].items()
+                             if k.lower() not in ("authorization", "proxy-authorization", "cookie")}
+    return kwargs
 
 
 def laden(r, max_bytes):
@@ -97,3 +113,4 @@ def laden(r, max_bytes):
             raise ValueError(f"größer als {max_bytes} Bytes")
         teile.append(chunk)
     r._content = b"".join(teile)  # noqa: SLF001 – macht r.content/r.text wie bei einem normalen get nutzbar
+    r._content_consumed = True  # noqa: SLF001

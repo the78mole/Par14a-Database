@@ -49,7 +49,7 @@ Falsche Werte, Fehler in Skripten oder auf der Webseite bitte als [Issue](https:
 | Pfad | Inhalt |
 |---|---|
 | `schema.sql` | Tabellen `vnb`, `preisblatt`, `m3_zeitfenster`, `rollout_quote`, `netzform` |
-| `data/vnb.csv` | Stammdaten aller VNBs aus [vnbdigital.de](https://www.vnbdigital.de), plus Einstiegsseite für Netzentgelte und Datum der letzten Prüfung |
+| `data/vnb.csv` | Stammdaten aller VNBs aus [vnbdigital.de](https://www.vnbdigital.de), plus BDEW-Code (Marktpartner-ID des Netzbetreibers Strom), Einstiegsseite für Netzentgelte und Datum der letzten Prüfung |
 | `data/<jahr>/preisblatt.csv` | Preise je VNB und Jahr, mit PDF-URL und verlinkender Seite |
 | `data/<jahr>/m3_zeitfenster.csv` | Modul-3-Zeitfenster: eine Zeile je VNB, Jahr und Quartal; `ht` und `nt` als `von-bis`-Liste mit `\|` getrennt (z. B. `07:00-09:00\|17:00-19:00`), ST ist die übrige Zeit. In der SQLite-Tabelle `m3_zeitfenster` steht jedes Fenster als eigene Zeile (`stufe`, `von`, `bis`). |
 | `data/rollout_quote.csv` | Smart-Meter-Roll-out-Quote (Ausstattung mit intelligenten Messsystemen) des grundzuständigen Messstellenbetreibers je VNB, aus der [BNetzA-Liste](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/NetzzugangMesswesen/Mess-undZaehlwesen/iMSys/artikel.html), in Prozent mit Stichtag. Steht in jeder Jahres-Datenbank. |
@@ -104,10 +104,10 @@ python fuzz/fuzz_auslese.py korpus -max_total_time=60 -max_len=4096
 
 ## Lizenz
 
-- **Daten** (`data/`, SQLite-Releases, JSON der Webseite): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), siehe [DATA_LICENSE](DATA_LICENSE). Namensnennung: „Par14a-Database (the78mole), CC BY 4.0“.
+- **Daten** (`data/`, SQLite-Releases, JSON der Webseite): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), siehe [DATA_LICENSE](DATA_LICENSE). Ausgenommen ist die Spalte `bdew_code`, für sie gelten die Nutzungsbedingungen von [bdew-codes.de](https://bdew-codes.de/Codenumbers/BDEWCodes/CodeOverview). Namensnennung: „Par14a-Database (the78mole), CC BY 4.0“.
 - **Code** (`scripts/`, `web/`, Workflows): [MIT](LICENSE).
 
-Quellen: Preisblätter der Verteilnetzbetreiber (Veröffentlichung nach EnWG, maßgeblich ist immer das Original-PDF), VNB-Stammdaten von [vnbdigital.de](https://www.vnbdigital.de), Roll-out-Quote von der [Bundesnetzagentur](https://www.bundesnetzagentur.de). Die PDFs selbst werden nicht verteilt. Alle Angaben ohne Gewähr.
+Quellen: Preisblätter der Verteilnetzbetreiber (Veröffentlichung nach EnWG, maßgeblich ist immer das Original-PDF), VNB-Stammdaten von [vnbdigital.de](https://www.vnbdigital.de), BDEW-Codes aus der öffentlichen [Codeübersicht](https://bdew-codes.de/Codenumbers/BDEWCodes/CodeOverview) der Energie Codes und Services GmbH, Roll-out-Quote von der [Bundesnetzagentur](https://www.bundesnetzagentur.de). Die PDFs selbst werden nicht verteilt. Alle Angaben ohne Gewähr.
 
 ## English summary
 

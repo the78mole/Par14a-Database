@@ -36,6 +36,12 @@ def test_vnb_eindeutig_und_vollstaendig():
     for r in rows:
         assert r["vnb_id"].isdigit(), r
         assert r["name"].strip(), f"VNB {r['vnb_id']} ohne Namen"
+    codes = [r["bdew_code"] for r in rows if r["bdew_code"]]
+    assert len(codes) == len(set(codes)), "doppelter bdew_code in data/vnb.csv"
+    for r in rows:
+        # Netzbetreiber-Codes enthalten die Stromnetzbetreibernummer, die vnbdigital als ID führt
+        if r["bdew_code"]:
+            assert re.fullmatch(rf"99{int(r['vnb_id']):05d}\d{{6}}", r["bdew_code"]), r
 
 
 @pytest.mark.parametrize("jahr", JAHRE)

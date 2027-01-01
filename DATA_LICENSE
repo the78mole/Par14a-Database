@@ -22,6 +22,11 @@ Hinweise
   www.vnbdigital.de. Bei Weiterverwendung bitte diese Quellen ebenfalls nennen.
 - Die Preisblätter (PDF) selbst sind nicht Teil dieser Daten und werden nicht
   verteilt.
+- Ausnahme BDEW-Codes: Die Spalte bdew_code (Marktpartner-ID des Netzbetreibers
+  Strom) ist von der CC-BY-4.0-Lizenz ausgenommen. Die Codes stammen aus der
+  öffentlichen Codeübersicht der Energie Codes und Services GmbH
+  (www.bdew-codes.de). Für sie gelten deren Nutzungsbedingungen: Nutzung nur
+  zur Teilnahme am deutschen Strommarkt, nicht für andere Zwecke wie Werbung.
 - Die Daten werden ohne Gewähr für Richtigkeit, Vollständigkeit und Aktualität
   bereitgestellt.
 

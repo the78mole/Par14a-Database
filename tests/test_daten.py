@@ -37,6 +37,9 @@ def test_vnb_eindeutig_und_vollstaendig():
         assert r["vnb_id"].isdigit(), r
         assert r["name"].strip(), f"VNB {r['vnb_id']} ohne Namen"
     codes = [r["bdew_code"] for r in rows if r["bdew_code"]]
+    assert len(codes) >= 700, "bdew_code in data/vnb.csv weitgehend leer"
+    # EAM Netz: Code von der Webseite des Netzbetreibers bestätigt (Issue 29)
+    assert next(r["bdew_code"] for r in rows if r["vnb_id"] == "330") == "9900330000004"
     assert len(codes) == len(set(codes)), "doppelter bdew_code in data/vnb.csv"
     for r in rows:
         # Netzbetreiber-Codes enthalten die Stromnetzbetreibernummer, die vnbdigital als ID führt

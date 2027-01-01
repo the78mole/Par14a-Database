@@ -4,7 +4,7 @@
 CREATE TABLE IF NOT EXISTS vnb (
   vnb_id              TEXT PRIMARY KEY,  -- vnbdigital-ID
   name                TEXT NOT NULL,
-  bdew_code           TEXT,              -- 13-stellige Marktpartner-ID (Netzbetreiber Strom)
+  bdew_code           TEXT UNIQUE,       -- 13-stellige Marktpartner-ID (Netzbetreiber Strom)
   website             TEXT,
   plz                 TEXT,
   ort                 TEXT,

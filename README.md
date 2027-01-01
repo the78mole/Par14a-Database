@@ -104,7 +104,7 @@ python fuzz/fuzz_auslese.py korpus -max_total_time=60 -max_len=4096
 
 ## Lizenz
 
-- **Daten** (`data/`, SQLite-Releases, JSON der Webseite): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), siehe [DATA_LICENSE](DATA_LICENSE). Namensnennung: „Par14a-Database (the78mole), CC BY 4.0“.
+- **Daten** (`data/`, SQLite-Releases, JSON der Webseite): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), siehe [DATA_LICENSE](DATA_LICENSE). Ausgenommen ist die Spalte `bdew_code`, für sie gelten die Nutzungsbedingungen von [bdew-codes.de](https://bdew-codes.de/Codenumbers/BDEWCodes/CodeOverview). Namensnennung: „Par14a-Database (the78mole), CC BY 4.0“.
 - **Code** (`scripts/`, `web/`, Workflows): [MIT](LICENSE).
 
 Quellen: Preisblätter der Verteilnetzbetreiber (Veröffentlichung nach EnWG, maßgeblich ist immer das Original-PDF), VNB-Stammdaten von [vnbdigital.de](https://www.vnbdigital.de), BDEW-Codes aus der öffentlichen [Codeübersicht](https://bdew-codes.de/Codenumbers/BDEWCodes/CodeOverview) der Energie Codes und Services GmbH, Roll-out-Quote von der [Bundesnetzagentur](https://www.bundesnetzagentur.de). Die PDFs selbst werden nicht verteilt. Alle Angaben ohne Gewähr.
